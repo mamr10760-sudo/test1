@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>لعبة تعلم ووردبريس</title>
+<style>
+    body {
+        font-family: Arial, Tahoma;
+        background: #f4f6f8;
+        direction: rtl;
+        text-align: center;
+        padding: 30px;
+    }
+    .game-box {
+        background: #ffffff;
+        padding: 25px;
+        border-radius: 10px;
+        max-width: 600px;
+        margin: auto;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    h1 {
+        color: #21759b;
+    }
+    .question {
+        font-size: 20px;
+        margin-bottom: 20px;
+    }
+    .answers button {
+        display: block;
+        width: 100%;
+        margin: 10px 0;
+        padding: 12px;
+        font-size: 16px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        background: #e1e1e1;
+    }
+    .answers button:hover {
+        background: #d0d0d0;
+    }
+    .result {
+        margin-top: 20px;
+        font-size: 18px;
+        font-weight: bold;
+    }
+    .score {
+        margin-top: 15px;
+        color: #333;
+    }
+</style>
+</head>
+<body>
+
+<div class="game-box">
+    <h1>🎮 لعبة تعلم بناء المواقع بالووردبريس</h1>
+    <div class="question" id="question"></div>
+    <div class="answers" id="answers"></div>
+    <div class="result" id="result"></div>
+    <div class="score" id="score"></div>
+</div>
+
+<script>
+const questions = [
+    {
+        q: "ما هو ووردبريس",
+        a: ["لغة برمجة", "نظام إدارة محتوى", "قاعدة بيانات", "متصفح إنترنت"],
+        correct: 1
+    },
+    {
+        q: "أي لغة يعتمد عليها ووردبريس بشكل أساسي",
+        a: ["Python", "Java", "PHP", "C++"],
+        correct: 2
+    },
+    {
+        q: "ما اسم لوحة التحكم في ووردبريس",
+        a: ["Dashboard", "Control Panel", "Admin Box", "Main Screen"],
+        correct: 0
+    },
+    {
+        q: "ما وظيفة القالب Theme",
+        a: ["حماية الموقع", "تخزين البيانات", "تحديد شكل الموقع", "رفع الملفات"],
+        correct: 2
+    },
+    {
+        q: "الإضافات Plugins تستخدم من أجل",
+        a: ["تغيير اللغة", "زيادة سرعة الإنترنت", "إضافة وظائف جديدة", "حذف الموقع"],
+        correct: 2
+    }
+];
+
+let current = 0;
+let score = 0;
+
+function loadQuestion() {
+    document.getElementById("result").innerHTML = "";
+    document.getElementById("question").innerHTML = questions[current].q;
+    const answersDiv = document.getElementById("answers");
+    answersDiv.innerHTML = "";
+
+    questions[current].a.forEach((answer, index) => {
+        const btn = document.createElement("button");
+        btn.innerHTML = answer;
+        btn.onclick = () => checkAnswer(index);
+        answersDiv.appendChild(btn);
+    });
+
+    document.getElementById("score").innerHTML = "النقاط: " + score;
+}
+
+function checkAnswer(index) {
+    if (index === questions[current].correct) {
+        document.getElementById("result").innerHTML = "✅ إجابة صحيحة";
+        score++;
+    } else {
+        document.getElementById("result").innerHTML = "❌ إجابة خاطئة";
+    }
+
+    current++;
+
+    setTimeout(() => {
+        if (current < questions.length) {
+            loadQuestion();
+        } else {
+            endGame();
+        }
+    }, 1000);
+}
+
+function endGame() {
+    document.getElementById("question").innerHTML = "🎉 انتهت اللعبة";
+    document.getElementById("answers").innerHTML = "";
+    document.getElementById("result").innerHTML =
+        "نتيجتك النهائية " + score + " من " + questions.length;
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>
